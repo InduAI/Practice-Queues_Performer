@@ -103,7 +103,7 @@
       <AssemblyReference>System.Runtime.Numerics</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="AccountTransaction_Performer" sap:VirtualizedContainerService.HintSize="897.2,1274.4" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="AccountTransaction_Performer" sap:VirtualizedContainerService.HintSize="897.2,4864" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="ui:QueueItem" Name="InTransactionItem" />
     </Sequence.Variables>
@@ -112,7 +112,7 @@
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <ui:GetQueueItem ContinueOnError="{x:Null}" TimeoutMS="{x:Null}" DisplayName="Get Transaction Item" FolderPath="Shared" sap:VirtualizedContainerService.HintSize="452.8,56.8" sap2010:WorkflowViewState.IdRef="GetQueueItem_1" QueueType="AccountDetailAccmeBank" TransactionItem="[InTransactionItem]">
+    <ui:GetQueueItem ContinueOnError="{x:Null}" TimeoutMS="{x:Null}" DisplayName="Get Transaction Item" FolderPath="Shared" sap:VirtualizedContainerService.HintSize="555.2,56.8" sap2010:WorkflowViewState.IdRef="GetQueueItem_1" QueueType="AccountDetailAccmeBank" TransactionItem="[InTransactionItem]">
       <sap:WorkflowViewStateService.ViewState>
         <scg:Dictionary x:TypeArguments="x:String, x:Object">
           <x:Boolean x:Key="IsExpanded">False</x:Boolean>
@@ -120,7 +120,7 @@
         </scg:Dictionary>
       </sap:WorkflowViewStateService.ViewState>
     </ui:GetQueueItem>
-    <TryCatch sap2010:Annotation.AnnotationText="" DisplayName="Try Catch of  check inTransition item Isnot Null" sap:VirtualizedContainerService.HintSize="452.8,552" sap2010:WorkflowViewState.IdRef="TryCatch_2">
+    <TryCatch sap2010:Annotation.AnnotationText="" DisplayName="Try Catch of  check inTransition item Isnot Null" sap:VirtualizedContainerService.HintSize="555.2,552" sap2010:WorkflowViewState.IdRef="TryCatch_2">
       <sap:WorkflowViewStateService.ViewState>
         <scg:Dictionary x:TypeArguments="x:String, x:Object">
           <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
@@ -165,7 +165,7 @@
         </Sequence>
       </TryCatch.Finally>
     </TryCatch>
-    <TryCatch DisplayName="Try Catch" sap:VirtualizedContainerService.HintSize="452.8,642.4" sap2010:WorkflowViewState.IdRef="TryCatch_4">
+    <TryCatch DisplayName="Try Catch" sap:VirtualizedContainerService.HintSize="555.2,4232" sap2010:WorkflowViewState.IdRef="TryCatch_4">
       <sap:WorkflowViewStateService.ViewState>
         <scg:Dictionary x:TypeArguments="x:String, x:Object">
           <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -173,7 +173,7 @@
         </scg:Dictionary>
       </sap:WorkflowViewStateService.ViewState>
       <TryCatch.Try>
-        <If Condition="[InTransactionItem IsNot Nothing]" sap:VirtualizedContainerService.HintSize="451.2,338.4" sap2010:WorkflowViewState.IdRef="If_1">
+        <If Condition="[InTransactionItem IsNot Nothing]" sap:VirtualizedContainerService.HintSize="553.6,3921.6" sap2010:WorkflowViewState.IdRef="If_1">
           <sap:WorkflowViewStateService.ViewState>
             <scg:Dictionary x:TypeArguments="x:String, x:Object">
               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -181,21 +181,21 @@
             </scg:Dictionary>
           </sap:WorkflowViewStateService.ViewState>
           <If.Then>
-            <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="449.6,116" sap2010:WorkflowViewState.IdRef="Sequence_2">
+            <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="552,3699.2" sap2010:WorkflowViewState.IdRef="Sequence_2">
               <sap:WorkflowViewStateService.ViewState>
                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
                   <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                 </scg:Dictionary>
               </sap:WorkflowViewStateService.ViewState>
-              <TryCatch DisplayName="Try Catch of Bank Form" sap:VirtualizedContainerService.HintSize="416,52" sap2010:WorkflowViewState.IdRef="TryCatch_1">
+              <TryCatch DisplayName="Try Catch of Bank Form" sap:VirtualizedContainerService.HintSize="518.4,3635.2" sap2010:WorkflowViewState.IdRef="TryCatch_1">
                 <sap:WorkflowViewStateService.ViewState>
                   <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                    <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                     <x:Boolean x:Key="IsPinned">False</x:Boolean>
                   </scg:Dictionary>
                 </sap:WorkflowViewStateService.ViewState>
                 <TryCatch.Try>
-                  <Sequence DisplayName="Try" sap:VirtualizedContainerService.HintSize="449.6,24.8" sap2010:WorkflowViewState.IdRef="Sequence_3">
+                  <Sequence DisplayName="Try" sap:VirtualizedContainerService.HintSize="516.8,3078.4" sap2010:WorkflowViewState.IdRef="Sequence_3">
                     <Sequence.Variables>
                       <Variable x:TypeArguments="x:String" Name="FirstName" />
                       <Variable x:TypeArguments="x:String" Name="LastName" />
@@ -207,11 +207,11 @@
                     </Sequence.Variables>
                     <sap:WorkflowViewStateService.ViewState>
                       <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                        <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                         <x:Boolean x:Key="IsPinned">False</x:Boolean>
                       </scg:Dictionary>
                     </sap:WorkflowViewStateService.ViewState>
-                    <ui:MultipleAssign DisplayName="Multiple Assign" sap:VirtualizedContainerService.HintSize="416,60.8" sap2010:WorkflowViewState.IdRef="MultipleAssign_1">
+                    <ui:MultipleAssign DisplayName="Multiple Assign" sap:VirtualizedContainerService.HintSize="483.2,60.8" sap2010:WorkflowViewState.IdRef="MultipleAssign_1">
                       <ui:MultipleAssign.AssignOperations>
                         <scg:List x:TypeArguments="ui:AssignOperation" Capacity="8">
                           <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_1">
@@ -279,13 +279,13 @@
                         </scg:Dictionary>
                       </sap:WorkflowViewStateService.ViewState>
                     </ui:MultipleAssign>
-                    <uix:NApplicationCard AttachMode="ByInstance" DisplayName="AddAccount" sap:VirtualizedContainerService.HintSize="416,60.8" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" InteractionMode="DebuggerApi" ScopeGuid="c938a05d-9472-4ae8-8b85-1b3843cd3f55" Version="V2">
+                    <uix:NApplicationCard AttachMode="ByInstance" DisplayName="AddAccount" sap:VirtualizedContainerService.HintSize="483.2,2755.2" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" InteractionMode="DebuggerApi" ScopeGuid="c938a05d-9472-4ae8-8b85-1b3843cd3f55" Version="V2">
                       <uix:NApplicationCard.Body>
                         <ActivityAction x:TypeArguments="x:Object">
                           <ActivityAction.Argument>
                             <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
                           </ActivityAction.Argument>
-                          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="449.6,2188.8" sap2010:WorkflowViewState.IdRef="Sequence_7">
+                          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="449.6,2458.4" sap2010:WorkflowViewState.IdRef="Sequence_7">
                             <Sequence.Variables>
                               <Variable x:TypeArguments="ui:Image" Name="FNSS" />
                               <Variable x:TypeArguments="ui:Image" Name="ScreenImage" />
@@ -462,7 +462,7 @@
                               <uix:NClick.Target>
                                 <uix:TargetAnchorable DesignTimeRectangle="1144, 223, 80, 49" DesignTimeScaleFactor="1.25" ElementType="Button" FriendlyName="'OK'" FullSelectorArgument="&lt;ctrl name='acme*' role='dialog' /&gt;&lt;ctrl name='Account was created!' role='text' /&gt;&lt;nav up='6' /&gt;&lt;ctrl name='OK' role='push button' /&gt;" FuzzySelectorArgument="&lt;ctrl name='acme-test.uipath.com says' role='dialog' /&gt;&lt;ctrl name='OK' role='push button' automationid='' check:fulltext='OK' /&gt;" Guid="0d5f0eec-804f-49c0-85a6-24bfbd8640d8" ImageBase64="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" InformativeScreenshot="1b8435c01dbd5e76c8c44cc2a8ae6dc9.png" ScopeSelectorArgument="&lt;wnd app='chrome.exe' cls='Chrome_WidgetWin_1' title='ACME*' /&gt;" SearchSteps="Selector, FuzzySelector, Image" Version="V1" Visibility="Interactive">
                                   <uix:TargetAnchorable.Anchors>
-                                    <scg:List x:TypeArguments="uix:ITarget" Capacity="4">
+                                    <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
                                       <uix:Target DesignTimeRectangle="714, 178, 510, 26" ElementType="Text" FriendlyName="'Account was created!'" FullSelectorArgument="&lt;ctrl name='acme-test.uipath.com says' role='dialog' /&gt;&lt;ctrl name='Account was created!' role='text' /&gt;" FuzzySelectorArgument="&lt;ctrl name='acme-test.uipath.com says' role='dialog' /&gt;&lt;ctrl name='Account was created!' role='text' automationid='' check:fulltext='Account was created!' /&gt;" ImageBase64="iVBORw0KGgoAAAANSUhEUgAAAgIAAAAeCAYAAABeznYFAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAAEnQAABJ0Ad5mH3gAAAOjSURBVHhe7dtviqswFIbx2YmLKXQ5QnczuJUBtzLQjeQSNfH8i3bmzgdLnh+US9NqTnToe6q9HwkAAHTrww4AAIB+0AgAANAxGgEAADpGIwAAQMdoBAAA6BiNAAAAHaMRAACgYzQCAAB0jEYAf2Z+DGl4zHYYAHBhjUbgmab7kIb7lJ72JaDBNQJfI39DAHBxcSOwfIDf0m24penbvvhu5jQOQxq/7DhKw3f7/JuophEAgPcTNgL5Az2Hg/tgf0s0Am00AgDQu6ARyMG5XQn4ntJtGFPcCqwBO9SHvnrw/LyJ12xDcbytqkGOmqApz/Vcot4cRGqeuCGw+623RlzNoqbl2Ih9u8Db9tFco2Xfv9da6lv+HXRwl7HWHPp1sX5bv9mvPX/+uJlzWOqjEQCAt+IagSUA6od34xvjFiI6OMYaQmv4yAZiTmMJiGDbEth72PygEVD7agV4FGTCMr+ot4akbSr25/NDrs/Pa2uVx8fbQtWEqGoEgjXYOdYadbMyuuMsj2t8fvXfwH489Pmx539rHGw9NAIAcGmmEfDB4EIhCiBpCQ0f4kVrWz3+g0bABo0N9VcaATPfsubHGIz5uouXGqiG6BhL4TrDqzVn89pjEb3//Ni36rXnh0YAAK5PNwJRuLhgX8OjGayHH/4H26rtzsMoer74VSOgAzHvN78//7uOxXWXb+r1Idddb0vYsPb2eWLtdZr5t4faV3AL4LARCN5fH1sNrXpdnXlfzb8FAMAVqEbABVsQAq1QrN6yEZDfcvP7t+1LTbZBKmEp5m59S97vtbcbglawFs11BvNJ6/mUx9Eei1Yj0K41a9Ub1gkAuDTRCNiQ2K1hJu+PH3zguysIWmtbPR7Vcn4ffvHLRqAGYN5e1WHH4tCPxnbHNRxv21jnyXGO57RjQSPg3uMt9bh6/fkBAFzf3gi4AJVMOAQ/+Pv/HwvqULNhE/0YLQxIt44o7CJbkAVBmcd8vcEVglrvM00PGZRn4bq+rtZifyxo11lqM4G8/4jRr3s9L7qOaN/+/OnzG53D6PzYBhIAcD21ETj7NmeD2d1LdoGkby2oELTbhmGxheP2yKFjQ8s+X9iQrmNBHUYUXOuY/+at1nef0hz8WLC5/pBe72tXYPw8/jK/rCFoSMR7oqahPuz8Zt/R+YmOJwDgWtx/HwQAAP2gEQAAoGM0AgAAdIxGAACAjtEIAADQMRoBAAA6RiMAAEDHaAQAAOgYjQAAAB37B8Nv9ZrnHXzJAAAAAElFTkSuQmCC" SearchSteps="Selector, FuzzySelector, Image" />
                                     </scg:List>
                                   </uix:TargetAnchorable.Anchors>
@@ -475,7 +475,21 @@
                                 </scg:Dictionary>
                               </sap:WorkflowViewStateService.ViewState>
                             </uix:NClick>
-                            <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="416,139.2" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Info" Message="[&quot;Clicked Ok&quot;]" />
+                            <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="416,146.4" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Info" Message="[&quot;Clicked Ok&quot;]" />
+                            <uix:NTakeScreenshot DisplayName="Take Screenshot 'Chrome Legacy Window'" FileName="screenshot.png" FileNameMode="None" sap:VirtualizedContainerService.HintSize="416,262.4" sap2010:WorkflowViewState.IdRef="NTakeScreenshot_1" ScopeIdentifier="c938a05d-9472-4ae8-8b85-1b3843cd3f55" Version="V3">
+                              <uix:NTakeScreenshot.SavedTo>
+                                <OutArgument x:TypeArguments="x:String">[in_Path]</OutArgument>
+                              </uix:NTakeScreenshot.SavedTo>
+                              <uix:NTakeScreenshot.Target>
+                                <uix:TargetAnchorable DesignTimeRectangle="9, 225, 1920, 804" DesignTimeScaleFactor="1.25" FriendlyName="'Chrome Legacy Window'" FullSelectorArgument="&lt;wnd aaname='Horizontal' cls='Chrome_RenderWidgetHostHWND' title='Chrome Legacy Window' /&gt;" FuzzySelectorArgument="&lt;wnd aaname='Horizontal' cls='Chrome_RenderWidgetHostHWND' title='Chrome Legacy Window' check:text='Chrome Legacy Window' /&gt;" Guid="563d7746-e476-482b-9f62-7687bcf169bf" InformativeScreenshot="812c2f4255c77f2bcf98024023e69db5.png" ScopeSelectorArgument="&lt;wnd app='chrome.exe' cls='Chrome_WidgetWin_1' title='ACME System 1 - Add Account - Google Chrome' /&gt;" SearchSteps="Selector, FuzzySelector" Version="V1" Visibility="Interactive" />
+                              </uix:NTakeScreenshot.Target>
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
+                            </uix:NTakeScreenshot>
                           </Sequence>
                         </ActivityAction>
                       </uix:NApplicationCard.Body>
@@ -484,12 +498,12 @@
                       </uix:NApplicationCard.TargetApp>
                       <sap:WorkflowViewStateService.ViewState>
                         <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                           <x:Boolean x:Key="IsPinned">False</x:Boolean>
                         </scg:Dictionary>
                       </sap:WorkflowViewStateService.ViewState>
                     </uix:NApplicationCard>
-                    <ui:SetTransactionStatus ContinueOnError="{x:Null}" Reason="{x:Null}" ServiceBaseAddress="{x:Null}" TimeoutMS="{x:Null}" DisplayName="Set Transaction Status" ErrorType="Business" FolderPath="Shared" sap:VirtualizedContainerService.HintSize="416,60.8" sap2010:WorkflowViewState.IdRef="SetTransactionStatus_1" Status="Successful" TransactionItem="[InTransactionItem]">
+                    <ui:SetTransactionStatus ContinueOnError="{x:Null}" Reason="{x:Null}" ServiceBaseAddress="{x:Null}" TimeoutMS="{x:Null}" DisplayName="Set Transaction Status" ErrorType="Business" FolderPath="Shared" sap:VirtualizedContainerService.HintSize="483.2,60.8" sap2010:WorkflowViewState.IdRef="SetTransactionStatus_1" Status="Successful" TransactionItem="[InTransactionItem]">
                       <ui:SetTransactionStatus.Analytics>
                         <scg:Dictionary x:TypeArguments="x:String, InArgument" />
                       </ui:SetTransactionStatus.Analytics>
@@ -503,7 +517,7 @@
                         </scg:Dictionary>
                       </sap:WorkflowViewStateService.ViewState>
                     </ui:SetTransactionStatus>
-                    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="416,137.6" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="[InTransactionItem.SpecificContent(&quot;in_FirstName&quot;).ToString+&quot;  ==&quot;+in_Counter.ToString+&quot; status is successful.&quot;]" />
+                    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="483.2,137.6" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="[InTransactionItem.SpecificContent(&quot;in_FirstName&quot;).ToString+&quot;  ==&quot;+in_Counter.ToString+&quot; status is successful.&quot;]" />
                   </Sequence>
                 </TryCatch.Try>
                 <TryCatch.Catches>
@@ -512,14 +526,14 @@
                       <ActivityAction.Argument>
                         <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
                       </ActivityAction.Argument>
-                      <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="449.6,289.6" sap2010:WorkflowViewState.IdRef="Sequence_4">
+                      <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="516.8,289.6" sap2010:WorkflowViewState.IdRef="Sequence_4">
                         <sap:WorkflowViewStateService.ViewState>
                           <scg:Dictionary x:TypeArguments="x:String, x:Object">
                             <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                             <x:Boolean x:Key="IsPinned">False</x:Boolean>
                           </scg:Dictionary>
                         </sap:WorkflowViewStateService.ViewState>
-                        <ui:SetTransactionStatus ServiceBaseAddress="{x:Null}" TimeoutMS="{x:Null}" ContinueOnError="True" DisplayName="Set Transaction Status" ErrorType="Application" FolderPath="Shared" sap:VirtualizedContainerService.HintSize="416,225.6" sap2010:WorkflowViewState.IdRef="SetTransactionStatus_2" Reason="[exception.Message+&quot;----&quot;+exception.Source]" Status="Failed" TransactionItem="[InTransactionItem]">
+                        <ui:SetTransactionStatus ServiceBaseAddress="{x:Null}" TimeoutMS="{x:Null}" ContinueOnError="True" DisplayName="Set Transaction Status" ErrorType="Application" FolderPath="Shared" sap:VirtualizedContainerService.HintSize="483.2,225.6" sap2010:WorkflowViewState.IdRef="SetTransactionStatus_2" Reason="[exception.Message+&quot;----&quot;+exception.Source]" Status="Failed" TransactionItem="[InTransactionItem]">
                           <ui:SetTransactionStatus.Analytics>
                             <scg:Dictionary x:TypeArguments="x:String, InArgument" />
                           </ui:SetTransactionStatus.Analytics>
@@ -532,7 +546,7 @@
                   </Catch>
                 </TryCatch.Catches>
                 <TryCatch.Finally>
-                  <Sequence DisplayName="Finally" sap:VirtualizedContainerService.HintSize="449.6,94.4" sap2010:WorkflowViewState.IdRef="Sequence_5">
+                  <Sequence DisplayName="Finally" sap:VirtualizedContainerService.HintSize="516.8,94.4" sap2010:WorkflowViewState.IdRef="Sequence_5">
                     <sap:WorkflowViewStateService.ViewState>
                       <scg:Dictionary x:TypeArguments="x:String, x:Object">
                         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -544,13 +558,13 @@
             </Sequence>
           </If.Then>
           <If.Else>
-            <Sequence DisplayName="No More Transaction Left to process" sap:VirtualizedContainerService.HintSize="449.6,116" sap2010:WorkflowViewState.IdRef="Sequence_6">
+            <Sequence DisplayName="No More Transaction Left to process" sap:VirtualizedContainerService.HintSize="552,116" sap2010:WorkflowViewState.IdRef="Sequence_6">
               <sap:WorkflowViewStateService.ViewState>
                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
                   <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                 </scg:Dictionary>
               </sap:WorkflowViewStateService.ViewState>
-              <TryCatch DisplayName="Try Catch of else part null inTrasition item" sap:VirtualizedContainerService.HintSize="416,52" sap2010:WorkflowViewState.IdRef="TryCatch_3">
+              <TryCatch DisplayName="Try Catch of else part null inTrasition item" sap:VirtualizedContainerService.HintSize="518.4,52" sap2010:WorkflowViewState.IdRef="TryCatch_3">
                 <sap:WorkflowViewStateService.ViewState>
                   <scg:Dictionary x:TypeArguments="x:String, x:Object">
                     <x:Boolean x:Key="IsExpanded">False</x:Boolean>
@@ -615,7 +629,7 @@
             <ActivityAction.Argument>
               <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
             </ActivityAction.Argument>
-            <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="451.2,24.8" sap2010:WorkflowViewState.IdRef="Sequence_14">
+            <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="553.6,24.8" sap2010:WorkflowViewState.IdRef="Sequence_14">
               <sap:WorkflowViewStateService.ViewState>
                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
                   <x:Boolean x:Key="IsExpanded">False</x:Boolean>
@@ -635,7 +649,7 @@
         </Catch>
       </TryCatch.Catches>
       <TryCatch.Finally>
-        <Sequence DisplayName="Finally" sap:VirtualizedContainerService.HintSize="451.2,94.4" sap2010:WorkflowViewState.IdRef="Sequence_13">
+        <Sequence DisplayName="Finally" sap:VirtualizedContainerService.HintSize="553.6,94.4" sap2010:WorkflowViewState.IdRef="Sequence_13">
           <sap:WorkflowViewStateService.ViewState>
             <scg:Dictionary x:TypeArguments="x:String, x:Object">
               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
