@@ -1,0 +1,16 @@
+﻿{
+  "Id": "Fz6rdz_2gU-mHHibYIUERQ",
+  "Reference": "_EpPvGNAv0WInpUzr263iw/Fz6rdz_2gU-mHHibYIUERQ",
+  "ParentRef": "_EpPvGNAv0WInpUzr263iw/UR78TXDHIU6t9uKM36YH6A",
+  "Name": "Email",
+  "Type": "Element",
+  "TaxonomyType": "Element",
+  "Created": "2025-12-09T10:52:56.2130387Z",
+  "CreatedBy": [
+    "UiPath.Platform, Version=22.10.2.0, Culture=neutral, PublicKeyToken=null"
+  ],
+  "Updated": "2025-12-09T10:53:28.3553495Z",
+  "UpdatedBy": [
+    "UiPath.Platform, Version=22.10.2.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

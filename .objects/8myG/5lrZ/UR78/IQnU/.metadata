@@ -1,0 +1,16 @@
+﻿{
+  "Id": "IQnUMe8tXkSxzamrFQquMg",
+  "Reference": "_EpPvGNAv0WInpUzr263iw/IQnUMe8tXkSxzamrFQquMg",
+  "ParentRef": "_EpPvGNAv0WInpUzr263iw/UR78TXDHIU6t9uKM36YH6A",
+  "Name": "ButtonAddAccount",
+  "Type": "Element",
+  "TaxonomyType": "Element",
+  "Created": "2025-12-09T11:23:02.330104Z",
+  "CreatedBy": [
+    "UiPath.Platform, Version=22.10.2.0, Culture=neutral, PublicKeyToken=null"
+  ],
+  "Updated": "2025-12-09T11:23:40.3225958Z",
+  "UpdatedBy": [
+    "UiPath.Platform, Version=22.10.2.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

@@ -1,0 +1,13 @@
+﻿{
+  "Id": "2wL8Qm4F4U2g9FsMVLIMMg",
+  "Reference": "_EpPvGNAv0WInpUzr263iw/2wL8Qm4F4U2g9FsMVLIMMg",
+  "ParentRef": "_EpPvGNAv0WInpUzr263iw/UR78TXDHIU6t9uKM36YH6A",
+  "Name": "Click 'OK'",
+  "Type": "Element",
+  "TaxonomyType": "Button",
+  "Created": "2025-12-09T19:55:57.5040304Z",
+  "CreatedBy": [
+    "UiPath.Platform, Version=22.10.2.0, Culture=neutral, PublicKeyToken=null"
+  ],
+  "Updated": "2025-12-09T19:55:57.5040304Z"
+}

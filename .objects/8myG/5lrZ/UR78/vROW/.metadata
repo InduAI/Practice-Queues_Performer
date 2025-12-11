@@ -1,0 +1,16 @@
+﻿{
+  "Id": "vROWZoLkCkq8CzdJlUI5UQ",
+  "Reference": "_EpPvGNAv0WInpUzr263iw/vROWZoLkCkq8CzdJlUI5UQ",
+  "ParentRef": "_EpPvGNAv0WInpUzr263iw/UR78TXDHIU6t9uKM36YH6A",
+  "Name": "FirstName",
+  "Type": "Element",
+  "TaxonomyType": "Element",
+  "Created": "2025-12-09T10:46:16.3732682Z",
+  "CreatedBy": [
+    "UiPath.Platform, Version=22.10.2.0, Culture=neutral, PublicKeyToken=null"
+  ],
+  "Updated": "2025-12-09T10:49:12.1514022Z",
+  "UpdatedBy": [
+    "UiPath.Platform, Version=22.10.2.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

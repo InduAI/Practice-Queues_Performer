@@ -1,0 +1,15 @@
+﻿{
+  "Id": "UR78TXDHIU6t9uKM36YH6A",
+  "Reference": "_EpPvGNAv0WInpUzr263iw/UR78TXDHIU6t9uKM36YH6A",
+  "ParentRef": "_EpPvGNAv0WInpUzr263iw/5lrZHjd69Ueoehz81846Zg",
+  "Name": "AddAccount",
+  "Type": "Screen",
+  "Created": "2025-12-09T10:45:21.5965108Z",
+  "CreatedBy": [
+    "UiPath.Platform, Version=22.10.2.0, Culture=neutral, PublicKeyToken=null"
+  ],
+  "Updated": "2025-12-09T10:45:40.4842036Z",
+  "UpdatedBy": [
+    "UiPath.Platform, Version=22.10.2.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

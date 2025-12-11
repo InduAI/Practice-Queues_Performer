@@ -1,0 +1,648 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="AccountTransaction_Performer" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_Path" Type="InArgument(x:String)" />
+    <x:Property Name="in_Counter" Type="InArgument(x:Int32)" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap2010:WorkflowViewState.IdRef>AccountTransaction_Performer_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.Activities.Runtime.Collections</x:String>
+      <x:String>UiPath.UIAutomationNext.Enums</x:String>
+      <x:String>UiPath.UIAutomationCore.Contracts</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities</x:String>
+      <x:String>UiPath.Platform.ObjectLibrary</x:String>
+      <x:String>UiPath.Shared.Activities</x:String>
+      <x:String>System.Security</x:String>
+      <x:String>UiPath.UIAutomationNext.Contracts</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>System.Numerics</x:String>
+      <x:String>UiPath.Platform.ResourceHandling</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Drawing.Common</AssemblyReference>
+      <AssemblyReference>System.Drawing.Primitives</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Linq.Async</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities</AssemblyReference>
+      <AssemblyReference>System.Runtime.InteropServices</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>System.Runtime.Numerics</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="AccountTransaction_Performer" sap:VirtualizedContainerService.HintSize="897.2,1274.4" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="ui:QueueItem" Name="InTransactionItem" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <ui:GetQueueItem ContinueOnError="{x:Null}" TimeoutMS="{x:Null}" DisplayName="Get Transaction Item" FolderPath="Shared" sap:VirtualizedContainerService.HintSize="452.8,56.8" sap2010:WorkflowViewState.IdRef="GetQueueItem_1" QueueType="AccountDetailAccmeBank" TransactionItem="[InTransactionItem]">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:GetQueueItem>
+    <TryCatch sap2010:Annotation.AnnotationText="" DisplayName="Try Catch of  check inTransition item Isnot Null" sap:VirtualizedContainerService.HintSize="452.8,552" sap2010:WorkflowViewState.IdRef="TryCatch_2">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <TryCatch.Try>
+        <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="449.6,24.8" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[InTransactionItem.SpecificContent(&quot;in_FirstName&quot;).ToString+&quot;  ==&quot;+in_Counter.ToString]">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+        </ui:LogMessage>
+      </TryCatch.Try>
+      <TryCatch.Catches>
+        <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch`1_2">
+          <ActivityAction x:TypeArguments="s:Exception">
+            <ActivityAction.Argument>
+              <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+            </ActivityAction.Argument>
+            <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="449.6,201.6" sap2010:WorkflowViewState.IdRef="Sequence_9">
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+              <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="416,137.6" sap2010:WorkflowViewState.IdRef="LogMessage_12" Level="Info" Message="[&quot;No Transaction Left&quot;]" />
+            </Sequence>
+          </ActivityAction>
+        </Catch>
+      </TryCatch.Catches>
+      <TryCatch.Finally>
+        <Sequence DisplayName="Finally" sap:VirtualizedContainerService.HintSize="449.6,94.4" sap2010:WorkflowViewState.IdRef="Sequence_8">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+        </Sequence>
+      </TryCatch.Finally>
+    </TryCatch>
+    <TryCatch DisplayName="Try Catch" sap:VirtualizedContainerService.HintSize="452.8,642.4" sap2010:WorkflowViewState.IdRef="TryCatch_4">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <TryCatch.Try>
+        <If Condition="[InTransactionItem IsNot Nothing]" sap:VirtualizedContainerService.HintSize="451.2,338.4" sap2010:WorkflowViewState.IdRef="If_1">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <If.Then>
+            <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="449.6,116" sap2010:WorkflowViewState.IdRef="Sequence_2">
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+              <TryCatch DisplayName="Try Catch of Bank Form" sap:VirtualizedContainerService.HintSize="416,52" sap2010:WorkflowViewState.IdRef="TryCatch_1">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <TryCatch.Try>
+                  <Sequence DisplayName="Try" sap:VirtualizedContainerService.HintSize="449.6,24.8" sap2010:WorkflowViewState.IdRef="Sequence_3">
+                    <Sequence.Variables>
+                      <Variable x:TypeArguments="x:String" Name="FirstName" />
+                      <Variable x:TypeArguments="x:String" Name="LastName" />
+                      <Variable x:TypeArguments="x:String" Name="CityStateZip" />
+                      <Variable x:TypeArguments="x:String" Name="Phone" />
+                      <Variable x:TypeArguments="x:String" Name="Email" />
+                      <Variable x:TypeArguments="x:String" Name="Age" />
+                      <Variable x:TypeArguments="x:String" Name="NumberofDependents" />
+                    </Sequence.Variables>
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <ui:MultipleAssign DisplayName="Multiple Assign" sap:VirtualizedContainerService.HintSize="416,60.8" sap2010:WorkflowViewState.IdRef="MultipleAssign_1">
+                      <ui:MultipleAssign.AssignOperations>
+                        <scg:List x:TypeArguments="ui:AssignOperation" Capacity="8">
+                          <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_1">
+                            <ui:AssignOperation.To>
+                              <OutArgument x:TypeArguments="x:String">[FirstName]</OutArgument>
+                            </ui:AssignOperation.To>
+                            <ui:AssignOperation.Value>
+                              <InArgument x:TypeArguments="x:String">[InTransactionItem.SpecificContent("in_FirstName").ToString]</InArgument>
+                            </ui:AssignOperation.Value>
+                          </ui:AssignOperation>
+                          <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_2">
+                            <ui:AssignOperation.To>
+                              <OutArgument x:TypeArguments="x:String">[LastName]</OutArgument>
+                            </ui:AssignOperation.To>
+                            <ui:AssignOperation.Value>
+                              <InArgument x:TypeArguments="x:String">[InTransactionItem.SpecificContent("in_LastName").ToString]</InArgument>
+                            </ui:AssignOperation.Value>
+                          </ui:AssignOperation>
+                          <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_3">
+                            <ui:AssignOperation.To>
+                              <OutArgument x:TypeArguments="x:String">[CityStateZip]</OutArgument>
+                            </ui:AssignOperation.To>
+                            <ui:AssignOperation.Value>
+                              <InArgument x:TypeArguments="x:String">[InTransactionItem.SpecificContent("in_CityStateZip").ToString]</InArgument>
+                            </ui:AssignOperation.Value>
+                          </ui:AssignOperation>
+                          <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_4">
+                            <ui:AssignOperation.To>
+                              <OutArgument x:TypeArguments="x:String">[Phone]</OutArgument>
+                            </ui:AssignOperation.To>
+                            <ui:AssignOperation.Value>
+                              <InArgument x:TypeArguments="x:String">[InTransactionItem.SpecificContent("in_Phone").ToString]</InArgument>
+                            </ui:AssignOperation.Value>
+                          </ui:AssignOperation>
+                          <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_5">
+                            <ui:AssignOperation.To>
+                              <OutArgument x:TypeArguments="x:String">[Email]</OutArgument>
+                            </ui:AssignOperation.To>
+                            <ui:AssignOperation.Value>
+                              <InArgument x:TypeArguments="x:String">[InTransactionItem.SpecificContent("in_Email").tostring]</InArgument>
+                            </ui:AssignOperation.Value>
+                          </ui:AssignOperation>
+                          <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_6">
+                            <ui:AssignOperation.To>
+                              <OutArgument x:TypeArguments="x:String">[Age]</OutArgument>
+                            </ui:AssignOperation.To>
+                            <ui:AssignOperation.Value>
+                              <InArgument x:TypeArguments="x:String">[InTransactionItem.SpecificContent("in_Age").ToString]</InArgument>
+                            </ui:AssignOperation.Value>
+                          </ui:AssignOperation>
+                          <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_7">
+                            <ui:AssignOperation.To>
+                              <OutArgument x:TypeArguments="x:String">[NumberofDependents]</OutArgument>
+                            </ui:AssignOperation.To>
+                            <ui:AssignOperation.Value>
+                              <InArgument x:TypeArguments="x:String">[InTransactionItem.SpecificContent("in_NoOfDependents").ToString]</InArgument>
+                            </ui:AssignOperation.Value>
+                          </ui:AssignOperation>
+                        </scg:List>
+                      </ui:MultipleAssign.AssignOperations>
+                      <sap:WorkflowViewStateService.ViewState>
+                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                        </scg:Dictionary>
+                      </sap:WorkflowViewStateService.ViewState>
+                    </ui:MultipleAssign>
+                    <uix:NApplicationCard AttachMode="ByInstance" DisplayName="AddAccount" sap:VirtualizedContainerService.HintSize="416,60.8" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" InteractionMode="DebuggerApi" ScopeGuid="c938a05d-9472-4ae8-8b85-1b3843cd3f55" Version="V2">
+                      <uix:NApplicationCard.Body>
+                        <ActivityAction x:TypeArguments="x:Object">
+                          <ActivityAction.Argument>
+                            <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+                          </ActivityAction.Argument>
+                          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="449.6,2188.8" sap2010:WorkflowViewState.IdRef="Sequence_7">
+                            <Sequence.Variables>
+                              <Variable x:TypeArguments="ui:Image" Name="FNSS" />
+                              <Variable x:TypeArguments="ui:Image" Name="ScreenImage" />
+                            </Sequence.Variables>
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                            <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="None" DisplayName="Type Into 'FirstName'" EmptyFieldMode="SingleLine" sap:VirtualizedContainerService.HintSize="416,60.8" sap2010:WorkflowViewState.IdRef="NTypeInto_1" ScopeIdentifier="c938a05d-9472-4ae8-8b85-1b3843cd3f55" Text="[FirstName]" Version="V3">
+                              <uix:NTypeInto.Target>
+                                <uix:TargetAnchorable BrowserURL="https://acme-test.uipath.com/bank/account" ContentHash="c0y8XUjBwUWC35rZt3j_FA" DesignTimeRectangle="334, 545, 606, 43" DesignTimeScaleFactor="1.25" ElementType="InputBox" FriendlyName="'INPUT firstname'" FullSelectorArgument="&lt;webctrl id='firstname' tag='INPUT' /&gt;" FuzzySelectorArgument="&lt;webctrl id='firstname' tag='INPUT' type='text' class='form-control' aaname='' /&gt;" Guid="1c99965a-7af8-4660-8a1b-a4402df2ad22" ImageBase64="iVBORw0KGgoAAAANSUhEUgAAAmIAAAAvCAYAAABAD6Z9AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAAEnQAABJ0Ad5mH3gAAAIASURBVHhe7dq7bupAGIXRvP+z4RJE74LKUADizhztSEg4kCIJnL9ZS9rNYPpPY380AABKfHw9AADg/xBiAABFnobYMAxtPp+3ruvaZDIxMzMzsz8sTZW2SmPdewixvu/bdDpti8WiLZfLtlqtzMzMzOwPS1OlrdJYaa2bUYil0vJA/rDdbttut2v7/b4dDgczMzMz+8XSUmmqtFUaK611uxkbhViuzFJrefh8Prfr9WpmZmZmL1jaKo2V1kpzPYRY3l+u1+t2uVzujwEAeIE01maz+WyuGIVYPibLFVqqDQCA10pjpbXSXPEQYqfT6f4IAIAXSmt9G2J5fwkAwHuktYQYAEABIQYAUESIAQAUEWIAAEWEGABAESEGAFBEiAEAFBFiAABFhBgAQBEhBgBQRIgBABQRYgAARYQYAEARIQYAUESIAQAUEWIAAEWEGABAESEGAFBEiAEAFBFiAABFhBgAQBEhBgBQRIgBABQRYgAARYQYAEARIQYAUESIAQAUEWIAAEWEGABAESEGAFDk2xDruq4dj8f7IwAAXiitleaKUYjN5/M2DMP9EQAAL5TWSnPFKMTyw2w283oSAOAN0lhprdvF1yjEou/7zweWy2W7XC5ffwYA4IfSVGmrNFZa6+YhxOJ2ZZb3l/mYzMzMzMx+vzTVs0/AnoYYAADv9w//TavGzBDJuQAAAABJRU5ErkJggg==" InformativeScreenshot="83be396458bca928a3665cc1e3cc6682.png" IsResponsive="True" Reference="_EpPvGNAv0WInpUzr263iw/vROWZoLkCkq8CzdJlUI5UQ" ScopeSelectorArgument="&lt;html app='chrome.exe' title='ACME System 1 - Add Account' /&gt;" SearchSteps="FuzzySelector, Image" Version="V1" Visibility="Interactive">
+                                  <uix:TargetAnchorable.Anchors>
+                                    <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                                      <uix:Target DesignTimeRectangle="334, 514, 96, 25" ElementType="Text" FriendlyName="'First Name'" FullSelectorArgument="&lt;webctrl tag='LABEL' /&gt;" FuzzySelectorArgument="&lt;webctrl tag='LABEL' type='' class='' aaname='First Name:' check:innerText='First Name:' /&gt;" ImageBase64="iVBORw0KGgoAAAANSUhEUgAAAGQAAAAdCAYAAABcz8ldAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAAEnQAABJ0Ad5mH3gAAAIKSURBVGhD7ZfhjYMwDIW7E9OUVVCHqZgEiUkqdY6cSgE79nMotBTr6iflx5Gc7bzPmLtTCrnSST4IHasA4kwBxJkCiDMFEGcKIM4UQJwpB3JrU11VqSqtS/882zXjszq1tyzKm7qn9lyl+nqXG7nm/Kwmpv4y7p3btBDJlZwB6VMz5lkFBNTwe0B20VYg2vh/B6Tpsh0t9YZwM/th7Fj7tJo045UGL9UBzvOzFpD7tVa/l8EXHsxxeCzRuLp5nmPXqm0Qq5/v7QIkW8MljL1hjVCAwcU64HkCjIAgGNOaTV2aEuca7lOd9l0zcGuBwMW7rQhEzHR1Ns9FhW4ZWXVqOx1LA6HYZADrZNj9E2DR8dPYBnegN4qagxoBT4T9gcjvTNbNrCiljUBu3Ajxs/UNkW8YAMJrIFN5szFQw52t+lEzYO0CRJupZyo+V4ohVMj/qLNFQCQEdDdjbMMul0CW/HvhXiaQJZIlQ+ykeL6i+WvHGKXyG98IYDTlLI+sHwDCBcxYE0Plfwi8iVPs+bxh6CeArKnf0FeA4PmLPoB2DCWVXz63gLC78bMfAYLuZNSK6vkWEGtUTYvO6w4361D5SfB/h4UaPgWkOLb4HzvHAnkqM8rKIzrciqXzM3FT+EddmDXElnEMD14GIp9b93gJSOhwBRBnCiDOFECcKYA4UwBxpgDiTAHEmf4A/kRGtlppqgAAAAAASUVORK5CYII=" SearchSteps="FuzzySelector, Image" />
+                                    </scg:List>
+                                  </uix:TargetAnchorable.Anchors>
+                                </uix:TargetAnchorable>
+                              </uix:NTypeInto.Target>
+                              <uix:NTypeInto.VerifyOptions>
+                                <uix:VerifyExecutionTypeIntoOptions DisplayName="Label 'Bank - Add Account'" IsLoose="True" Mode="Appears">
+                                  <uix:VerifyExecutionTypeIntoOptions.Retry>
+                                    <InArgument x:TypeArguments="x:Boolean" />
+                                  </uix:VerifyExecutionTypeIntoOptions.Retry>
+                                  <uix:VerifyExecutionTypeIntoOptions.Target>
+                                    <uix:TargetAnchorable BrowserURL="https://acme-test.uipath.com/bank/account" DesignTimeRectangle="247, 295, 1425, 62" DesignTimeScaleFactor="1.25" ElementType="Text" FriendlyName="'Bank - Add Account'" FullSelectorArgument="&lt;webctrl tag='H1' /&gt;" FuzzySelectorArgument="&lt;webctrl tag='H1' type='' class='page-header' aaname='                                                                                                                                                                                     Bank - Add Account                                                         ' check:innerText='Bank - Add Account' /&gt;" Guid="1d60edec-d6be-4cb4-a717-26bd2030cb51" ImageBase64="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" InformativeScreenshot="5cad4460cf595f7a99eb5eb7d0eef286.png" ScopeSelectorArgument="&lt;html app='chrome.exe' title='ACME System 1 - Add Account' /&gt;" SearchSteps="FuzzySelector, Image" Version="V1" Visibility="Interactive" />
+                                  </uix:VerifyExecutionTypeIntoOptions.Target>
+                                  <uix:VerifyExecutionTypeIntoOptions.Timeout>
+                                    <InArgument x:TypeArguments="x:Double" />
+                                  </uix:VerifyExecutionTypeIntoOptions.Timeout>
+                                </uix:VerifyExecutionTypeIntoOptions>
+                              </uix:NTypeInto.VerifyOptions>
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
+                            </uix:NTypeInto>
+                            <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="416,146.4" sap2010:WorkflowViewState.IdRef="LogMessage_11" Level="Info" Message="[&quot;Typed FirstName.&quot;]">
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
+                            </ui:LogMessage>
+                            <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="None" DisplayName="Type Into 'LastName'" EmptyFieldMode="SingleLine" sap:VirtualizedContainerService.HintSize="416,60.8" sap2010:WorkflowViewState.IdRef="NTypeInto_2" Text="[LastName]" Version="V3">
+                              <uix:NTypeInto.Target>
+                                <uix:TargetAnchorable BrowserURL="https://acme-test.uipath.com/bank/account" ContentHash="lKpaJHKn7k6S9KVtNRM2xw" DesignTimeRectangle="334, 637, 606, 43" DesignTimeScaleFactor="1.25" ElementType="InputBox" FriendlyName="'INPUT lastname'" FullSelectorArgument="&lt;webctrl id='lastname' tag='INPUT' /&gt;" FuzzySelectorArgument="&lt;webctrl id='lastname' tag='INPUT' type='text' class='form-control' aaname='' /&gt;" Guid="e4bf4eaa-0e45-4eee-9152-392ebf265278" ImageBase64="iVBORw0KGgoAAAANSUhEUgAAAmIAAAAvCAYAAABAD6Z9AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAAEnQAABJ0Ad5mH3gAAAIASURBVHhe7dq7bupAGIXRvP+z4RJE74LKUADizhztSEg4kCIJnL9ZS9rNYPpPY380AABKfHw9AADg/xBiAABFhBgAQJGnITYMQ5vP563rujaZTMzMzMzsD0tTpa3SWPceQqzv+zadTttisWjL5bKtViszMzMz+8PSVGmrNFZa62YUYqm0PJA/bLfbttvt2n6/b4fDwczMzMx+sbRUmiptlcZKa91uxkYhliuz1FoePp/P7Xq9mpmZmdkLlrZKY6W10lwPIZb3l+v1ul0ul/tjAABeII212Ww+mytGIZaPyXKFlmoDAOC10lhprTRXPITY6XS6PwIA4IXSWt+GWN5fAgDwHmktIQYAUECIAQAUEWIAAEWEGABAESEGAFBEiAEAFBFiAABFhBgAQBEhBgBQRIgBABQRYgAARYQYAEARIQYAUESIAQAUEWIAAEWEGABAESEGAFBEiAEAFBFiAABFhBgAQBEhBgBQRIgBABQRYgAARYQYAEARIQYAUESIAQAUEWIAAEWEGABAESEGAFDk2xDruq4dj8f7IwAAXiitleaKUYjN5/M2DMP9EQAAL5TWSnPFKMTyw2w283oSAOAN0lhprdvF1yjEou/7zweWy2W7XC5ffwYA4IfSVGmrNFZa6+YhxOJ2ZZb3l/mYzMzMzMx+vzTVs0/AnoYYAADv9w8O460KW0Zg/AAAAABJRU5ErkJggg==" InformativeScreenshot="689ede0867632e0a1f00f0bf4a3a4c73.png" IsResponsive="True" Reference="_EpPvGNAv0WInpUzr263iw/SYrg8OAxjECyuuJ2HC5wiQ" ScopeSelectorArgument="&lt;html app='chrome.exe' title='ACME System 1 - Add Account' /&gt;" SearchSteps="FuzzySelector" Version="V1" Visibility="Interactive">
+                                  <uix:TargetAnchorable.Anchors>
+                                    <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                                      <uix:Target DesignTimeRectangle="334, 606, 94, 25" ElementType="Text" FriendlyName="'Last Name'" FullSelectorArgument="&lt;webctrl aaname='Last Name:' tag='LABEL' /&gt;" FuzzySelectorArgument="&lt;webctrl aaname='Last Name:' tag='LABEL' type='' class='' check:innerText='Last Name:' /&gt;" ImageBase64="iVBORw0KGgoAAAANSUhEUgAAAGIAAAAdCAYAAABR0bkaAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAAEnQAABJ0Ad5mH3gAAAIfSURBVGhD7ZZhzsIwCIa9U0/jrrJ4GNOTmHgSE8/BF/utK4WXuWyLYsKb8MO1Y8BDqScKudBJPgh9RwHCiQKEEwUIJwoQThQgnChAOFEP4pFpSIlSSjTeupWP6HkdKJ0zPeUC120s8RW73OUq3S/T2js/zuQGxOoCchBpoPzol1f7caYfB6H3r/bjTPtAsP1WYYielM9iT9fJdxqlj5eBsVMkQYhYLRBl7In3hivbIXKf/XBfIt/u/SKdq6oji5+vbQeBIMjAQWDNKoz9IFIaqe5GIBCEanMxl/Ip/ga43upk5CGBHQ1iTpgVrCU8FRn6YwGzd1EBoeZEBsq35r8mq/2077UYWIPAbq9gRSPVeNle9V3WFK0e7dnhIHrJbtAg0MXKpQtoiIN48AKI35YfeaIACN7Bqrn+nzZABU7Lvx9XqAmwdoCQxefWgu5mbTUwdt4WsEqA6OI4Z8rIjyw+NwCC5w67WoJ4N9YUIK2NIPCRxd0D9oPgtoMw7gBQ4JbX8mj6IRD4yNkgeqF5ugcEBF39zPuNQh4BwhxN62WCsO0VELpw+aiaimRcTAjYPhBg/CgQLAa+9xAQuLlgrCie7SCM2T9b/TDoVG7wH5de64SSm9TFNANdusuOA7FYO57L0SBUkUtC+IiqIsMjLApmnYwFEF38/H2RV/m29LMXhHxu5bkKROhrChBOFCCcKEA4UYBwogDhRAHCiQKEE/0BLN+K0A1WgP0AAAAASUVORK5CYII=" SearchSteps="FuzzySelector, Image" />
+                                    </scg:List>
+                                  </uix:TargetAnchorable.Anchors>
+                                </uix:TargetAnchorable>
+                              </uix:NTypeInto.Target>
+                              <uix:NTypeInto.VerifyOptions>
+                                <uix:VerifyExecutionTypeIntoOptions DisplayName="{x:Null}" Mode="Appears">
+                                  <uix:VerifyExecutionTypeIntoOptions.Retry>
+                                    <InArgument x:TypeArguments="x:Boolean" />
+                                  </uix:VerifyExecutionTypeIntoOptions.Retry>
+                                  <uix:VerifyExecutionTypeIntoOptions.Timeout>
+                                    <InArgument x:TypeArguments="x:Double" />
+                                  </uix:VerifyExecutionTypeIntoOptions.Timeout>
+                                </uix:VerifyExecutionTypeIntoOptions>
+                              </uix:NTypeInto.VerifyOptions>
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
+                            </uix:NTypeInto>
+                            <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="416,146.4" sap2010:WorkflowViewState.IdRef="LogMessage_10" Level="Info" Message="[&quot;Typed LastName.&quot;]" />
+                            <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="None" DisplayName="Type Into 'CityStateZip'" EmptyFieldMode="SingleLine" sap:VirtualizedContainerService.HintSize="416,60.8" sap2010:WorkflowViewState.IdRef="NTypeInto_3" Text="[CityStateZip]" Version="V3">
+                              <uix:NTypeInto.Target>
+                                <uix:TargetAnchorable BrowserURL="https://acme-test.uipath.com/bank/account" ContentHash="XuTk0iIiYEySkvPWHyQimg" DesignTimeRectangle="334, 730, 606, 43" DesignTimeScaleFactor="1.25" ElementType="InputBox" FriendlyName="'INPUT city-state-zip'" FullSelectorArgument="&lt;webctrl id='city-state-zip' tag='INPUT' /&gt;" FuzzySelectorArgument="&lt;webctrl id='city-state-zip' tag='INPUT' type='text' class='form-control' aaname='' /&gt;" Guid="a10fb14b-fab2-4256-b79d-cc4574afc1e6" ImageBase64="iVBORw0KGgoAAAANSUhEUgAAAmIAAAAvCAYAAABAD6Z9AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAAEnQAABJ0Ad5mH3gAAAIASURBVHhe7dq7bupAGIXRvP+z4RJE74LKUADizhztSEg4kCIJnL9ZS9rNYPpPY380AABKfHw9AADg/xBiAABFnobYMAxtPp+3ruvaZDIxMzMzsz8sTZW2SmPdewixvu/bdDpti8WiLZfLtlqtzMzMzOwPS1OlrdJYaa2bUYil0vJA/rDdbttut2v7/b4dDgczMzMz+8XSUmmqtFUaK611uxkbhViuzFJrefh8Prfr9WpmZmZmL1jaKo2V1kpzPYRY3l+u1+t2uVzujwEAeIE01maz+WyuGIVYPibLFVqqDQCA10pjpbXSXPEQYqfT6f4IAIAXSmt9G2J5fwkAwHuktYQYAEABIQYAUESIAQAUEWIAAEWEGABAESEGAFBEiAEAFBFiAABFhBgAQBEhBgBQRIgBABQRYgAARYQYAEARIQYAUESIAQAUEWIAAEWEGABAESEGAFBEiAEAFBFiAABFhBgAQBEhBgBQRIgBABQRYgAARYQYAEARIQYAUESIAQAUEWIAAEWEGABAESEGAFDk2xDruq4dj8f7IwAAXiitleaKUYjN5/M2DMP9EQAAL5TWSnPFKMTyw2w283oSAOAN0lhprdvF1yjEou/7zweWy2W7XC5ffwYA4IfSVGmrNFZa6+YhxOJ2ZZb3l/mYzMzMzMx+vzTVs0/AnoYYAADv9w//TavGzBDJuQAAAABJRU5ErkJggg==" InformativeScreenshot="d6be4dc71ccdeac55e2b74430d12a4db.png" IsResponsive="True" Reference="_EpPvGNAv0WInpUzr263iw/QQkGBwQHLUG_ONY9anw6gQ" ScopeSelectorArgument="&lt;html app='chrome.exe' title='ACME System 1 - Add Account' /&gt;" SearchSteps="FuzzySelector, Image" Version="V1" Visibility="Interactive">
+                                  <uix:TargetAnchorable.Anchors>
+                                    <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                                      <uix:Target DesignTimeRectangle="334, 699, 126, 25" ElementType="Text" FriendlyName="'City, State, Zip'" FullSelectorArgument="&lt;webctrl aaname='City, State, Zip:' tag='LABEL' /&gt;" FuzzySelectorArgument="&lt;webctrl aaname='City, State, Zip:' tag='LABEL' type='' class='' check:innerText='City, State, Zip:' /&gt;" ImageBase64="iVBORw0KGgoAAAANSUhEUgAAAIIAAAAdCAYAAABmM7RrAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAAEnQAABJ0Ad5mH3gAAAL8SURBVGhD7ZfdbeswDIW7k0cp7kMyRd+NDFN4g25QIJMUyBy6sOzI/DmkZcdu64YfoBfFkQ7JI1p+SUGQUnqRE8FzEkYIMmGEIBNGCDJhhCATRggyYYQgYxvhs01N0/Bx6tLNfO6cui8536YrmdqWW+pOQl/TpPO7Upi5vZ+x/iquqW2a1H7K+W3I2mSu1RhzaeX7QYARcIKngQrO56fAdjLCV5fOShcZF77r9TLOrzEC2eupjFCS5g6/wHsboUYjLdpfMILV6baCG4GdNOm4oT2qRDOHGt3k9S39k/+7szjRZA9ZWKo/dwWuuYzSMdDvk3lxgUheVGfazvjM7DRO1RGmGHqz8EMia0hj4r8xI1gPFcbAWcFqjHDq0sddoGjby7sH38M3Dyr0jEmIFtcI6A5Ff38EtrbIi2MEa9AcWTVmRljVQpUwo7jlORoYKaowiItVBGMNFFfRCE8bSR7sWCT5Zc+VsUhEl1FGV/k2OjWdR3H/mBGIMD/JdeDTivXPx6U7masRxMzna7ubhOuA9wK1NzKl9azNNxqBrD8KhqdyKRXdAceli0+HZwTXhHnMJx5h3gsoKt/8jsAA2i02viMMU5YR+ImZCqECWA0t7rQ3MgJMeuWrYQ8j8DWdjqLyvYMRlnw1lE2VMMcItPiXdtxL7jMDKZYKnBV4WlcbwTBhpRFQzA8xdy+gqL13eDX01Hyj40tgjRGk863Lmid8/pYs1/WMAOfmjGAk391HFqlQGc89JypHO1wWB/x3J98MCQPvbVps4X58Ij0jgPXBoBqV+S5XPWf+XxZq0Ob9f/pvhREqYqH76hxJfXrgXMwaYQQJRBcYJaxHmsn4ZJQFh2tZyD0cjTJZ4zO8+/F7Cy2cLDrqFlg3Xo+B8gzHvBH6Q8W1Sj1rjLAbqC0TcnL1K+XI9IZD95ltcC6LC/h+I5ATgITnU2qdniOSja1P5nYczQiqBYJT3z+DusRhGbqf+xXwMIc2wp4n5Nk4mhGCX00YIciEEYJMGCHI/Ad2HS6J/vhSKgAAAABJRU5ErkJggg==" SearchSteps="FuzzySelector, Image" />
+                                    </scg:List>
+                                  </uix:TargetAnchorable.Anchors>
+                                </uix:TargetAnchorable>
+                              </uix:NTypeInto.Target>
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
+                            </uix:NTypeInto>
+                            <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="416,146.4" sap2010:WorkflowViewState.IdRef="LogMessage_9" Level="Info" Message="[&quot;Typed Address.&quot;]" />
+                            <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="None" DisplayName="Type Into 'Phone'" EmptyFieldMode="SingleLine" sap:VirtualizedContainerService.HintSize="416,60.8" sap2010:WorkflowViewState.IdRef="NTypeInto_4" Text="[Phone]" Version="V3">
+                              <uix:NTypeInto.Target>
+                                <uix:TargetAnchorable BrowserURL="https://acme-test.uipath.com/bank/account" ContentHash="MpG8R-hhaUqVxKHzSSgEqg" DesignTimeRectangle="334, 697, 606, 43" DesignTimeScaleFactor="1.25" ElementType="InputBox" FriendlyName="'INPUT phone'" FullSelectorArgument="&lt;webctrl id='phone' tag='INPUT' /&gt;" FuzzySelectorArgument="&lt;webctrl id='phone' tag='INPUT' type='text' class='form-control' aaname='' /&gt;" Guid="30ab1b5d-4bd4-453d-9c57-72c4a508143e" ImageBase64="iVBORw0KGgoAAAANSUhEUgAAAmIAAAAvCAYAAABAD6Z9AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAAEnQAABJ0Ad5mH3gAAAIASURBVHhe7dq7bupAGIXRvP+z4RJE74LKUADizhztSEg4kCIJnL9ZS9rNYPpPY380AABKfHw9AADg/xBiAABFhBgAQJGnITYMQ5vP563rujaZTMzMzMzsD0tTpa3SWPceQqzv+zadTttisWjL5bKtViszMzMz+8PSVGmrNFZa62YUYqm0PJA/bLfbttvt2n6/b4fDwczMzMx+sbRUmiptlcZKa91uxkYhliuz1FoePp/P7Xq9mpmZmdkLlrZKY6W10lwPIZb3l+v1ul0ul/tjAABeII212Ww+mytGIZaPyXKFlmoDAOC10lhprTRXPITY6XS6PwIA4IXSWt+GWN5fAgDwHmktIQYAUECIAQAUEWIAAEWEGABAESEGAFBEiAEAFBFiAABFhBgAQBEhBgBQRIgBABQRYgAARYQYAEARIQYAUESIAQAUEWIAAEWEGABAESEGAFBEiAEAFBFiAABFhBgAQBEhBgBQRIgBABQRYgAARYQYAEARIQYAUESIAQAUEWIAAEWEGABAESEGAFDk2xDruq4dj8f7IwAAXiitleaKUYjN5/M2DMP9EQAAL5TWSnPFKMTyw2w283oSAOAN0lhprdvF1yjEou/7zweWy2W7XC5ffwYA4IfSVGmrNFZa6+YhxOJ2ZZb3l/mYzMzMzMx+vzTVs0/AnoYYAADv9w8O460KW0Zg/AAAAABJRU5ErkJggg==" InformativeScreenshot="1cfa01a0bd3052d2db542af48d3869e4.png" IsResponsive="True" Reference="_EpPvGNAv0WInpUzr263iw/0bwmla5PqESmnYfjSnBjbA" ScopeSelectorArgument="&lt;html app='chrome.exe' title='ACME System 1 - Add Account' /&gt;" SearchSteps="FuzzySelector" Version="V1" Visibility="Interactive">
+                                  <uix:TargetAnchorable.Anchors>
+                                    <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                                      <uix:Target DesignTimeRectangle="334, 666, 59, 25" ElementType="Text" FriendlyName="'Phone'" FullSelectorArgument="&lt;webctrl aaname='Phone:' tag='LABEL' /&gt;" FuzzySelectorArgument="&lt;webctrl aaname='Phone:' tag='LABEL' type='' class='' check:innerText='Phone:' /&gt;" ImageBase64="iVBORw0KGgoAAAANSUhEUgAAAD8AAAAdCAYAAAAdO7TiAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAAEnQAABJ0Ad5mH3gAAAFOSURBVFhH7ZZhDoMwCIW9k6fRqxgPYzyJiScx8RwsOlvpo9S5LS6OvoQfbRH5KLIVZFgFblhShreqDG9VGd6qQvipp7osqdSs6mnm/kOzndXUT/zgHjoHv1pDo/O3B19S3W33/6/wzRCcENFIjStAu919AD9TXykd4oU+LJYT5DC23D9WZBlT5O7zDM++BK8YnxHJrmKFSvotxgvAcgLz3bnoLHzKZNuHoHNXb/suUX47CqgraJDD7rvH3N+/d0XMLzabPoXnt6kEFR2EayaRLPMNbo/d8nMf19IP34U6B4/fpzbwEFbzW4Rn+KwXwB7lKooipcIfVW0VJu6EcTS/RXiGz3rdFR7XTKm2T8KL9XldA//mwEvDxwdeNCdlNl0EfzBPlJ/EI/hkTD6ffg6/Sv4hEUNUfTYCv0rGFJ/BS/DGlOGtKsNbVYa3KtPwDz5ueUms5Dl/AAAAAElFTkSuQmCC" SearchSteps="FuzzySelector, Image" />
+                                    </scg:List>
+                                  </uix:TargetAnchorable.Anchors>
+                                </uix:TargetAnchorable>
+                              </uix:NTypeInto.Target>
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
+                            </uix:NTypeInto>
+                            <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="416,146.4" sap2010:WorkflowViewState.IdRef="LogMessage_8" Level="Info" Message="[&quot;Typed Phone.&quot;]" />
+                            <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="None" DisplayName="Type Into 'Email'" EmptyFieldMode="SingleLine" sap:VirtualizedContainerService.HintSize="416,60.8" sap2010:WorkflowViewState.IdRef="NTypeInto_5" Text="[Email]" Version="V3">
+                              <uix:NTypeInto.Target>
+                                <uix:TargetAnchorable BrowserURL="https://acme-test.uipath.com/bank/account" ContentHash="rxWfLwYrFkW1nmaEIAApYw" DesignTimeRectangle="334, 790, 606, 43" DesignTimeScaleFactor="1.25" ElementType="InputBox" FriendlyName="'INPUT email'" FullSelectorArgument="&lt;webctrl id='email' tag='INPUT' /&gt;" FuzzySelectorArgument="&lt;webctrl id='email' tag='INPUT' type='text' class='form-control' aaname='' /&gt;" Guid="11bf2fd8-0b98-4935-9e71-ab837a6ea3be" ImageBase64="iVBORw0KGgoAAAANSUhEUgAAAmIAAAAvCAYAAABAD6Z9AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAAEnQAABJ0Ad5mH3gAAAIASURBVHhe7dq7bupAGIXRvP+z4RJE74LKUADizhztSEg4kCIJnL9ZS9rNYPpPY380AABKfHw9AADg/xBiAABFnobYMAxtPp+3ruvaZDIxMzMzsz8sTZW2SmPdewixvu/bdDpti8WiLZfLtlqtzMzMzOwPS1OlrdJYaa2bUYil0vJA/rDdbttut2v7/b4dDgczMzMz+8XSUmmqtFUaK611uxkbhViuzFJrefh8Prfr9WpmZmZmL1jaKo2V1kpzPYRY3l+u1+t2uVzujwEAeIE01maz+WyuGIVYPibLFVqqDQCA10pjpbXSXPEQYqfT6f4IAIAXSmt9G2J5fwkAwHuktYQYAEABIQYAUESIAQAUEWIAAEWEGABAESEGAFBEiAEAFBFiAABFhBgAQBEhBgBQRIgBABQRYgAARYQYAEARIQYAUESIAQAUEWIAAEWEGABAESEGAFBEiAEAFBFiAABFhBgAQBEhBgBQRIgBABQRYgAARYQYAEARIQYAUESIAQAUEWIAAEWEGABAESEGAFDk2xDruq4dj8f7IwAAXiitleaKUYjN5/M2DMP9EQAAL5TWSnPFKMTyw2w283oSAOAN0lhprdvF1yjEou/7zweWy2W7XC5ffwYA4IfSVGmrNFZa6+YhxOJ2ZZb3l/mYzMzMzMx+vzTVs0/AnoYYAADv9w//TavGzBDJuQAAAABJRU5ErkJggg==" InformativeScreenshot="7c6caa60b9f25783735c1d857280afe6.png" IsResponsive="True" Reference="_EpPvGNAv0WInpUzr263iw/Fz6rdz_2gU-mHHibYIUERQ" ScopeSelectorArgument="&lt;html app='chrome.exe' title='ACME System 1 - Add Account' /&gt;" SearchSteps="FuzzySelector" Version="V1" Visibility="Interactive">
+                                  <uix:TargetAnchorable.Anchors>
+                                    <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                                      <uix:Target DesignTimeRectangle="334, 759, 53, 25" ElementType="Text" FriendlyName="'Email'" FullSelectorArgument="&lt;webctrl aaname='Email:' tag='LABEL' /&gt;" FuzzySelectorArgument="&lt;webctrl aaname='Email:' tag='LABEL' type='' class='' check:innerText='Email:' /&gt;" ImageBase64="iVBORw0KGgoAAAANSUhEUgAAADkAAAAdCAYAAAAQJcSlAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAAEnQAABJ0Ad5mH3gAAAEFSURBVFhH7ZVtCoMwDIa9k6dZr1I8jHgSwZMIniNjEtOPJauOTkfMC/kTmuZ9mogN3EBNntAog9Qig9Qig9SiFHIewLUttIXwY1L1W0WeqO/o0YuDYc7OMzJIKU6F5FQLcg/I1CH4Y4Ale6Ctns6s4WGS7mBqV3GeWMgJ/HZHl3apA8mGA/fIc/ggO+qpP+epFqQYgknXY5YMpCbCWZwm9SoY/R/IeA2FZqyxoKV3aZ/DkLLqQEa5GJKm+xJj7A0sjjMgD32T30Cya81sAecpv6ugyyBpikLtKZAfAw1UgZTW9zAk80CoyyCLvVRAJrkAEaaZ/2pqQSqVQWqRQWqRQWrRLSCfYNzOF1h1/ZgAAAAASUVORK5CYII=" SearchSteps="FuzzySelector, Image" />
+                                    </scg:List>
+                                  </uix:TargetAnchorable.Anchors>
+                                </uix:TargetAnchorable>
+                              </uix:NTypeInto.Target>
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
+                            </uix:NTypeInto>
+                            <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="416,146.4" sap2010:WorkflowViewState.IdRef="LogMessage_7" Level="Info" Message="[&quot;Typed Email.&quot;]" />
+                            <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="None" DisplayName="Type Into 'Age'" EmptyFieldMode="SingleLine" sap:VirtualizedContainerService.HintSize="416,60.8" sap2010:WorkflowViewState.IdRef="NTypeInto_6" Text="[Age]" Version="V3">
+                              <uix:NTypeInto.Target>
+                                <uix:TargetAnchorable BrowserURL="https://acme-test.uipath.com/bank/account" ContentHash="4DQm6u46a0KMh9xfLomd0A" DesignTimeRectangle="334, 632, 606, 43" DesignTimeScaleFactor="1.25" ElementType="InputBox" FriendlyName="'INPUT age'" FullSelectorArgument="&lt;webctrl id='age' tag='INPUT' /&gt;" FuzzySelectorArgument="&lt;webctrl id='age' tag='INPUT' type='text' class='form-control' aaname='' /&gt;" Guid="cb954808-c6ec-4d78-9c54-29afe3be1ea8" ImageBase64="iVBORw0KGgoAAAANSUhEUgAAAmIAAAAvCAYAAABAD6Z9AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAAEnQAABJ0Ad5mH3gAAAIASURBVHhe7dq7bupAGIXRvP+z4RJE74LKUADizhztSEg4kCIJnL9ZS9rNYPpPY380AABKfHw9AADg/xBiAABFhBgAQJGnITYMQ5vP563rujaZTMzMzMzsD0tTpa3SWPceQqzv+zadTttisWjL5bKtViszMzMz+8PSVGmrNFZa62YUYqm0PJA/bLfbttvt2n6/b4fDwczMzMx+sbRUmiptlcZKa91uxkYhliuz1FoePp/P7Xq9mpmZmdkLlrZKY6W10lwPIZb3l+v1ul0ul/tjAABeII212Ww+mytGIZaPyXKFlmoDAOC10lhprTRXPITY6XS6PwIA4IXSWt+GWN5fAgDwHmktIQYAUECIAQAUEWIAAEWEGABAESEGAFBEiAEAFBFiAABFhBgAQBEhBgBQRIgBABQRYgAARYQYAEARIQYAUESIAQAUEWIAAEWEGABAESEGAFBEiAEAFBFiAABFhBgAQBEhBgBQRIgBABQRYgAARYQYAEARIQYAUESIAQAUEWIAAEWEGABAESEGAFDk2xDruq4dj8f7IwAAXiitleaKUYjN5/M2DMP9EQAAL5TWSnPFKMTyw2w283oSAOAN0lhprdvF1yjEou/7zweWy2W7XC5ffwYA4IfSVGmrNFZa6+YhxOJ2ZZb3l/mYzMzMzMx+vzTVs0/AnoYYAADv9w8O460KW0Zg/AAAAABJRU5ErkJggg==" InformativeScreenshot="34b7cad5c097b9e2eaaa58da7746b7cb.png" IsResponsive="True" Reference="_EpPvGNAv0WInpUzr263iw/rncCwR1rd0-ivWtjHD30MQ" ScopeSelectorArgument="&lt;html app='chrome.exe' title='ACME System 1 - Add Account' /&gt;" SearchSteps="FuzzySelector" Version="V1" Visibility="Interactive">
+                                  <uix:TargetAnchorable.Anchors>
+                                    <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                                      <uix:Target DesignTimeRectangle="334, 601, 39, 25" ElementType="Text" FriendlyName="'Age'" FullSelectorArgument="&lt;webctrl aaname='Age:' tag='LABEL' /&gt;" FuzzySelectorArgument="&lt;webctrl aaname='Age:' tag='LABEL' type='' class='' check:innerText='Age:' /&gt;" ImageBase64="iVBORw0KGgoAAAANSUhEUgAAACsAAAAdCAYAAAAzfpVwAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAAEnQAABJ0Ad5mH3gAAAFKSURBVFhH7ZXrDYMwDITZiWnIKhHDICZBYhIk5nDVQBLHybXQ8ChSTvKfAObDZ5uKHqRKHvyzCuxZKrBnqcCepQ+wM/VNTXW9hB7k9euFYaee1Apqoh3lHZcLws6d8qAmNN2NC2BH0iukarWrsOpmeeOqsGWMC8yZoIUGHRah6SnMynKJa2lYl1BRPxGNbfrhRf7DUFjY2C0b3LWdsBGcgOfiAL6C4QeYc1Zp7xBz0J3tgk0lYC8PBg0n5na/Yf1Hhb3vzuXzCUWw2CobwDK5LUTPOrdgfB9gASsGBYS3+05YuVtROMvy22CPAlifMB4kdD1vwFLO4AIwWPYCWSUrXnmXHKyuRkV7FrcCL84WWGbbtuUPBs0+v/WnELXFFtijhWAzlA3LreVQRwyUVDZsbKsIudIylA/7Flh5uPd/0zGwF6nAnqVHwb4AwABHIn26ZHEAAAAASUVORK5CYII=" SearchSteps="FuzzySelector, Image" />
+                                    </scg:List>
+                                  </uix:TargetAnchorable.Anchors>
+                                </uix:TargetAnchorable>
+                              </uix:NTypeInto.Target>
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
+                            </uix:NTypeInto>
+                            <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="416,146.4" sap2010:WorkflowViewState.IdRef="LogMessage_6" Level="Info" Message="[&quot;Typed Age.&quot;]" />
+                            <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="None" DisplayName="Type Into 'NumberOfDependent'" EmptyFieldMode="SingleLine" sap:VirtualizedContainerService.HintSize="416,60.8" sap2010:WorkflowViewState.IdRef="NTypeInto_7" Text="[NumberofDependents]" Version="V3">
+                              <uix:NTypeInto.Target>
+                                <uix:TargetAnchorable BrowserURL="https://acme-test.uipath.com/bank/account" ContentHash="xgOOq5m0q0iF0oLvxXa8WQ" DesignTimeRectangle="334, 725, 606, 43" DesignTimeScaleFactor="1.25" ElementType="InputBox" FriendlyName="'INPUT dependents'" FullSelectorArgument="&lt;webctrl id='dependents' tag='INPUT' /&gt;" FuzzySelectorArgument="&lt;webctrl id='dependents' tag='INPUT' type='text' class='form-control' aaname='' /&gt;" Guid="a0b57104-cac7-400e-a4e5-bda40e080981" ImageBase64="iVBORw0KGgoAAAANSUhEUgAAAmIAAAAvCAYAAABAD6Z9AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAAEnQAABJ0Ad5mH3gAAAIASURBVHhe7dq7bupAGIXRvP+z4RJE74LKUADizhztSEg4kCIJnL9ZS9rNYPpPY380AABKfHw9AADg/xBiAABFnobYMAxtPp+3ruvaZDIxMzMzsz8sTZW2SmPdewixvu/bdDpti8WiLZfLtlqtzMzMzOwPS1OlrdJYaa2bUYil0vJA/rDdbttut2v7/b4dDgczMzMz+8XSUmmqtFUaK611uxkbhViuzFJrefh8Prfr9WpmZmZmL1jaKo2V1kpzPYRY3l+u1+t2uVzujwEAeIE01maz+WyuGIVYPibLFVqqDQCA10pjpbXSXPEQYqfT6f4IAIAXSmt9G2J5fwkAwHuktYQYAEABIQYAUESIAQAUEWIAAEWEGABAESEGAFBEiAEAFBFiAABFhBgAQBEhBgBQRIgBABQRYgAARYQYAEARIQYAUESIAQAUEWIAAEWEGABAESEGAFBEiAEAFBFiAABFhBgAQBEhBgBQRIgBABQRYgAARYQYAEARIQYAUESIAQAUEWIAAEWEGABAESEGAFDk2xDruq4dj8f7IwAAXiitleaKUYjN5/M2DMP9EQAAL5TWSnPFKMTyw2w283oSAOAN0lhprdvF1yjEou/7zweWy2W7XC5ffwYA4IfSVGmrNFZa6+YhxOJ2ZZb3l/mYzMzMzMx+vzTVs0/AnoYYAADv9w//TavGzBDJuQAAAABJRU5ErkJggg==" InformativeScreenshot="7ef6c8cdd143ccc73b27aba66b65952d.png" IsResponsive="True" Reference="_EpPvGNAv0WInpUzr263iw/z29_8LQvUU2x6BFYQFbcOQ" ScopeSelectorArgument="&lt;html app='chrome.exe' title='ACME System 1 - Add Account' /&gt;" SearchSteps="FuzzySelector" Version="V1" Visibility="Interactive">
+                                  <uix:TargetAnchorable.Anchors>
+                                    <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                                      <uix:Target DesignTimeRectangle="334, 694, 198, 25" ElementType="Text" FriendlyName="'Number of Dependents'" FullSelectorArgument="&lt;webctrl aaname='Number of Dependents:' tag='LABEL' /&gt;" FuzzySelectorArgument="&lt;webctrl aaname='Number of Dependents:' tag='LABEL' type='' class='' check:innerText='Number of Dependents:' /&gt;" ImageBase64="iVBORw0KGgoAAAANSUhEUgAAAMoAAAAdCAYAAADrXvM/AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAAEnQAABJ0Ad5mH3gAAAPMSURBVHhe7ZfZbSMxEEQ3J0VjpSI4GEORGPD3BmHAcXAxB8nu6mqSM0tbsNAP4M/w6LMo6k8KgqDLH/wQBIElhBIEA4RQgmCAEEoQDBBCCYIBQihBMEAIJQgG0EL5vKfr5ZIuy3i5py81mdLX23Wbu9zSB8x9N4+0fYr32+6vn8+UvtL9Rawx45fEOoror9s7Ts5ky+v1zWb8LL5QSDCPbNZH2j7OR7ph078yr3tC4XX4tfyIUGruf0wo2JSPbNZH2j7OaLHGhHK5XNP9E/f+Qp5XKNoYa9aP130tPC3q2r3IkKSyT+4F+75tuLHZbW1iAYEpf+R5HSGac6Ho+ORiawpCKCQGmSMsuspfa37JLfiEa1dMXJgH8LV7JlwCix+eUGbZ7uS+9hDZmxFnSB+7QpG32Syh0PFypfOtIPV+Yd9JmLqZPX9Iw2aaPuR9ju0zQlHzJb7Gr5A4A4VkhrTn+Kx/yRp291Gbjjw9YZR8zLTtnLXYatVOieWoUNQtuyd1nlDyfkhALp5Ym4NQgQpb8vu21vpNG5L600CuF00m7dfEjv78E78AzLnJ60Ipbv2mhEIFlNcO5gtqVWKVednr0stJ/T7fNs89O1PmQtT/uFBswFi0hTNC4U8q5wYxIsX3uvezDOvK9913xx8PFvs+Y3zlxWKwvRpt11tfv2d7tAm2Ge3baL6kbai17gF/nWnC6bbXLyT3WmjtmnCaQtEGbulOmsU6umEa25yN62RBbUPwdRvSh79C3Hy0/fHw4uRzrFgMGyei4+4/afI51qdyorIpL0M+chP7vrpCwZgaFzEfR22vX3ju6bPM9pJHRyh9A9bRjRDK9u3/hII3aQgFz7RxtnNPbZocWfpCkc6U8UihnHx6IY4/HtzPdcb42itWhe0Vs7Ko63x7vaTWDP0dfHoZfNuuULABR59ehlHb65fB3BN/GgwJRf1pguTLYpY9av1soegCWPvsDyJJqOOPi4xJnGvtL4wWS8TZHLWR6IVBYlGXG8tD2T+YL1ITb63MSY1f/xoeqtUB2zz33I7MW1nriGdMKNiosqnp00yObxAKG454cDAxY6werXO1IFixGGNC8c42Q+TAvgJgOGLHUXNja5JpNas38rnzbducLue07Hj9fEooOnj4OUexqLfvbKGQP7WQvBXzKwg/744/Xcy5bP8soeCzqWKE0Gog8Jn6ZOLC55CtScY2K6zPsXg5n20b+rHEa+ygz6NCCZ4G2kDBaUIoT0oIZS4hlCclhDKXEMqTEkKZSwglCAYIoQTBACGUIBgghBIEA/wDKmf7vu/6XZUAAAAASUVORK5CYII=" SearchSteps="FuzzySelector, Image" />
+                                    </scg:List>
+                                  </uix:TargetAnchorable.Anchors>
+                                </uix:TargetAnchorable>
+                              </uix:NTypeInto.Target>
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
+                            </uix:NTypeInto>
+                            <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="416,146.4" sap2010:WorkflowViewState.IdRef="LogMessage_5" Level="Info" Message="[&quot;Typed Number of dependent.&quot;]" />
+                            <uix:NClick ClickType="Single" DisplayName="Click 'ButtonAddAccount'" sap:VirtualizedContainerService.HintSize="416,193.6" sap2010:WorkflowViewState.IdRef="NClick_1" KeyModifiers="None" MouseButton="Left" Version="V3">
+                              <uix:NClick.Target>
+                                <uix:TargetAnchorable BrowserURL="https://acme-test.uipath.com/bank/account" ContentHash="QhV-V2fzfkKfPXyMWQzj4Q" DesignTimeRectangle="334, 773, 130, 42" DesignTimeScaleFactor="1.25" ElementType="Button" FriendlyName="'Add Account'" FullSelectorArgument="&lt;webctrl id='buttonScoreCard' tag='BUTTON' /&gt;" FuzzySelectorArgument="&lt;webctrl id='buttonScoreCard' tag='BUTTON' type='submit' class='btn btn-primary' /&gt;" Guid="137a959f-6d4a-4598-af16-420e013fbf64" ImageBase64="iVBORw0KGgoAAAANSUhEUgAAAIYAAAAuCAYAAADtNmESAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAAEnQAABJ0Ad5mH3gAAAUtSURBVHhe7Zzfa9tWFMf7bw028ra/wS/9F8byFEYf89TAQp7yVCjEbLSMBLqlLMOjVIVM0FSYkLAkLiZqEoQRVYyR7UQI8R3n/ohk6cqWk3o08TnwfbDu9b1H93x07o+H+whsbAZ7lH/AxkbGYLAZzQjGXx9O8fjpn/j2x1/xzQ+/sB6wKMYUa4p51gpg/Lz5Ad//tInvln7HwpMd1hyIYk0xp9hrGwGDqKEK+T+y5kMUe505RsCglMKZYn5FsScGCmDQfJOvzJovEQMFMGgxkq/Imi8RAwwGqyAGg2UUg8EyisFgGcVgsIxiMFhGMRgsoxgMllH/AxiHsEPZbnByaCgv13o7BtDHtqEs1TGcKwD+uaEsr9v7ch9Ue3kK57I7YbyqafZgbPoIAEQU46iLZ/nyMfriYNzBl/ugauNVTTMH45mbABjCPhqKtlu2VahTpmovWh2Mu/hyH1RtvKppxmC0cRgBCH0sP/fgUeOfPSwW6u2g9sqDO6DAAUgSeEfHhhe1sNbsI6THZNEQ9k5VMKr7slA/he3HiJQ7iGO4J6dYytRZeuen/pIrgz7sd06mnX+w1uwhIN+Uhb0eGq8yMDp9ahzO61z/ued6HBrZMaL2LgO8qMs6237aj7CJ4zFeMwWjZvdEe8HRvgiqdP4a9maurkrxSCgAHhonPQRxglAMQgrGytG1dPCqD7vpwb64RhTHCCngEwaisi/1c7gCvATBhY9G00crlMEIPx6LOktOH9Ql4mu0bvwVD1QwLRVMIAp7wler3YdsJoazo+CYCoxETIGhH8BqduD46utQcK+89WD71ME1DpseGm/vtoaaIRh68IewnstnNfHC+YWfhS3x+WYGjFT34ImBVGCsfkKLfg8CrK+m/Sw15bQwHoyqvujpJsHhm+w048C6JCC72HjSkpkn6mIj48dCvSP8Dd12CvpnbyTL1F52RjPVVGAAYfsYtcI7pR9OMcPeXrMDw5SudXBHFn4qxV92Cml94yyTMd50xVfqHbzP9aX+Pw6Myr78C2dAAARYz7eh9UcA2thQkAplSssisxFc+TL9EShApwKDPpzRejfPc1POVw3GyolM+95+NpB6YLILv3O4FJ+zdqENOcDqRcVgmQZ7X25Bx4AxrS/j2lrYk5nGdQxlSjJAaXYqlqlgTgtGrl7++T0AIz0vKLWbr7ccjMUDmiYmgfFepvnSYE7vS3lb2g8G43b6W6Z99Lpo0EJoRD5cUagXfjOeSqbypXwqWfsYA3Efjb2yqUT+N/I9/FZhKmnQ+kRB1to19FUI+AMAQwa0/JxAp/bIbYnfLy6ofn7xqXcH+kVP0aLfFLTs4lPvEErAmNYX4+JzVW2JBTDmxWdtJwPMpMVnr4NlerardkrZBbDuqxDw+w6GcVGXk14MJj1s0eBqCGi72u6gcdCFJ6AgS1/0BoKrPpwDD5Y7lL/JTGDcxRfE8MgXyioiUAncPZmtUj+Gwo/GidqKxn1si+mj4nZ1VcGu+zoIRF/RIEZUCPhkMOSaDAjOOl/fdnVxX24f89vAURUXfvKc/4YGcXhjXeS/AAvLuwE8fWiUyAFtlRxw3daXwgEXATByeFU84MoeNkkZDrguu9jKHnAZDvbCjoc1kX2mB2Oh/gktmgrJBgHWCu9aXV8cDNbDEIPBMorBYBnFYLCMYjBYRjEYLKMYDJZRDAbLKAaDZRSDwTLKCAZfnMIyXpzCVy3Nt0qvWuLL2eZbpZezkfF1jvOnidc5auMLYOdHlS+AZWMj+w/sROnyjsOc1QAAAABJRU5ErkJggg==" InformativeScreenshot="4ebbe5e4c999ba4e0c4d7285f4af349c.png" Reference="_EpPvGNAv0WInpUzr263iw/IQnUMe8tXkSxzamrFQquMg" ScopeSelectorArgument="&lt;html app='chrome.exe' title='ACME System 1 - Add Account' /&gt;" SearchSteps="FuzzySelector" Version="V1" Visibility="Interactive" />
+                              </uix:NClick.Target>
+                            </uix:NClick>
+                            <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="416,146.4" sap2010:WorkflowViewState.IdRef="LogMessage_4" Level="Info" Message="[&quot;Account Added&quot;]" />
+                            <uix:NClick ClickType="Double" DisplayName="Click 'OK'" sap:VirtualizedContainerService.HintSize="416,193.6" sap2010:WorkflowViewState.IdRef="NClick_3" InteractionMode="HardwareEvents" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="c938a05d-9472-4ae8-8b85-1b3843cd3f55" Version="V3">
+                              <uix:NClick.Target>
+                                <uix:TargetAnchorable DesignTimeRectangle="1144, 223, 80, 49" DesignTimeScaleFactor="1.25" ElementType="Button" FriendlyName="'OK'" FullSelectorArgument="&lt;ctrl name='acme*' role='dialog' /&gt;&lt;ctrl name='Account was created!' role='text' /&gt;&lt;nav up='6' /&gt;&lt;ctrl name='OK' role='push button' /&gt;" FuzzySelectorArgument="&lt;ctrl name='acme-test.uipath.com says' role='dialog' /&gt;&lt;ctrl name='OK' role='push button' automationid='' check:fulltext='OK' /&gt;" Guid="0d5f0eec-804f-49c0-85a6-24bfbd8640d8" ImageBase64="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" InformativeScreenshot="1b8435c01dbd5e76c8c44cc2a8ae6dc9.png" ScopeSelectorArgument="&lt;wnd app='chrome.exe' cls='Chrome_WidgetWin_1' title='ACME*' /&gt;" SearchSteps="Selector, FuzzySelector, Image" Version="V1" Visibility="Interactive">
+                                  <uix:TargetAnchorable.Anchors>
+                                    <scg:List x:TypeArguments="uix:ITarget" Capacity="4">
+                                      <uix:Target DesignTimeRectangle="714, 178, 510, 26" ElementType="Text" FriendlyName="'Account was created!'" FullSelectorArgument="&lt;ctrl name='acme-test.uipath.com says' role='dialog' /&gt;&lt;ctrl name='Account was created!' role='text' /&gt;" FuzzySelectorArgument="&lt;ctrl name='acme-test.uipath.com says' role='dialog' /&gt;&lt;ctrl name='Account was created!' role='text' automationid='' check:fulltext='Account was created!' /&gt;" ImageBase64="iVBORw0KGgoAAAANSUhEUgAAAgIAAAAeCAYAAABeznYFAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAAEnQAABJ0Ad5mH3gAAAOjSURBVHhe7dtviqswFIbx2YmLKXQ5QnczuJUBtzLQjeQSNfH8i3bmzgdLnh+US9NqTnToe6q9HwkAAHTrww4AAIB+0AgAANAxGgEAADpGIwAAQMdoBAAA6BiNAAAAHaMRAACgYzQCAAB0jEYAf2Z+DGl4zHYYAHBhjUbgmab7kIb7lJ72JaDBNQJfI39DAHBxcSOwfIDf0m24penbvvhu5jQOQxq/7DhKw3f7/JuophEAgPcTNgL5Az2Hg/tgf0s0Am00AgDQu6ARyMG5XQn4ntJtGFPcCqwBO9SHvnrw/LyJ12xDcbytqkGOmqApz/Vcot4cRGqeuCGw+623RlzNoqbl2Ih9u8Db9tFco2Xfv9da6lv+HXRwl7HWHPp1sX5bv9mvPX/+uJlzWOqjEQCAt+IagSUA6od34xvjFiI6OMYaQmv4yAZiTmMJiGDbEth72PygEVD7agV4FGTCMr+ot4akbSr25/NDrs/Pa2uVx8fbQtWEqGoEgjXYOdYadbMyuuMsj2t8fvXfwH489Pmx539rHGw9NAIAcGmmEfDB4EIhCiBpCQ0f4kVrWz3+g0bABo0N9VcaATPfsubHGIz5uouXGqiG6BhL4TrDqzVn89pjEb3//Ni36rXnh0YAAK5PNwJRuLhgX8OjGayHH/4H26rtzsMoer74VSOgAzHvN78//7uOxXWXb+r1Idddb0vYsPb2eWLtdZr5t4faV3AL4LARCN5fH1sNrXpdnXlfzb8FAMAVqEbABVsQAq1QrN6yEZDfcvP7t+1LTbZBKmEp5m59S97vtbcbglawFs11BvNJ6/mUx9Eei1Yj0K41a9Ub1gkAuDTRCNiQ2K1hJu+PH3zguysIWmtbPR7Vcn4ffvHLRqAGYN5e1WHH4tCPxnbHNRxv21jnyXGO57RjQSPg3uMt9bh6/fkBAFzf3gi4AJVMOAQ/+Pv/HwvqULNhE/0YLQxIt44o7CJbkAVBmcd8vcEVglrvM00PGZRn4bq+rtZifyxo11lqM4G8/4jRr3s9L7qOaN/+/OnzG53D6PzYBhIAcD21ETj7NmeD2d1LdoGkby2oELTbhmGxheP2yKFjQ8s+X9iQrmNBHUYUXOuY/+at1nef0hz8WLC5/pBe72tXYPw8/jK/rCFoSMR7oqahPuz8Zt/R+YmOJwDgWtx/HwQAAP2gEQAAoGM0AgAAdIxGAACAjtEIAADQMRoBAAA6RiMAAEDHaAQAAOgYjQAAAB37B8Nv9ZrnHXzJAAAAAElFTkSuQmCC" SearchSteps="Selector, FuzzySelector, Image" />
+                                    </scg:List>
+                                  </uix:TargetAnchorable.Anchors>
+                                </uix:TargetAnchorable>
+                              </uix:NClick.Target>
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
+                            </uix:NClick>
+                            <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="416,139.2" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Info" Message="[&quot;Clicked Ok&quot;]" />
+                          </Sequence>
+                        </ActivityAction>
+                      </uix:NApplicationCard.Body>
+                      <uix:NApplicationCard.TargetApp>
+                        <uix:TargetApp Area="0, 0, 0, 0" BrowserType="Chrome" ContentHash="NAY0wGaEMkOvWIO2Wf8aBA" IconBase64="iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAShSURBVFhHvdd7TFNXHAfw3wbr7NQ94hLnGImTbOJI/GeaZX9sYXMbM5mL8Q/3z2RGk4mbZhth5SVCebT1AmXjoZY9NAiCzJDoyPbHImAVevu6t71t54CWRxYqdEBFnCYE+C3nXm+53NBOsPWPb8gp9/T3yem55wGgYYZBw9wGDTP1iENqDgFoGAyljMS+0I567EIN6WegYYKhhtqGkG9GOGaJTfJJzAJCx9ecIIAp0DL8P9MueFsN3Pi+3Kv+jOwVRuyb1enPyDMKIW1Vlz9DS48dyOwYKYFSO0IxP9KTAoCIjltwT9vgDgM3DrlX/ZC9woh9szr9kGcUQtqqLj9o6THI7BgBxQkW4bgVQSsFFFvx3Wbv0VgDfnRObIkngCI5oMiKO1t9X0YLMDozv2lbras7tcVrkAIMzPirYQFpUQIg4vNxOgfCF0aEQ0Y81j16WQTozWPhAR/9sgBIrHPXKyknA2ob836rr1peSMzWn/4yQrHN+nSlk4srZQ6Svl0376bDwU6EKg7h624EHYsioMIcCA/YdXEBoCx33IUiG0K2Cbed7Q3IC4tJqHUj5JgQSmwIavuZ+wBI+uEGwpFrfNp8U+plA57RcyYosSPkmfHNxr4r8sJiNp3yzPLvtsaOz33HFUoAUNA5sieHDrzW5psKzYHTkebAIkAlZ5YAOuWFJYB58gwBrC53FskAkEMHYOzfucdEQL1jInYAhY4NATae9KCyxIZPUSwm1rmrREADNxllwGnPnAhQSkZgrd6J8K2JX4IVlIMSAU3u6ANCIyAFJNa5EQos/Ob2QrWrSAQ0RhuQFAbwEnk7CKDUjuu/XwHgWf0DA5b8CVYE+FgCWHXCYeF3rXwzbm/o65AXFpNc75nhAVp+r1c/FEC6Eq7VO91QbENQmXBHi/d3eWExiScXCq2udJY/FODt894Q4LPfhi/DNz0IWT34RlO/X15YTDzl5LdyyKaxmgkcFgEv1qwA8FbjAuCMZ/IQv5SSTSXfjL23Z16WF59H3Aq5NFmC+ddt6M7MBhGwvtq1fMB7LYsAoKxwIORahIcLrZh/7eb+cksgufnP4JacrhEVv1eUMghHruPrjX23hu7M8H0jjUBDJMCHku2YANr/nj4Mn14RzotkPmTTqKhwCu0sk3CGJEU+N2JwDj+QAhLJHCA/TZkdN1S7Cx9oBJYAwCftw3bI7EH4qlvoRHY+csAstCL5XKG24r4/RqjgHIIUAFoW4eh1fhJDKVMnApo9ywdA+8D09r1tA7+uoxy4hmIxXsdigp6bTr80eG743qxi+N4syAHvnO+/lVTjmt1s8GBqk1clAs5yETajCADY2zYA6ygHrKFYiNexkKDnIP3SIJDiYQCQVOOCzQYPpDZ5Q9vxKSYCIK3VFzqUxgrws2MiOSxgZ6tv1yMAwJPUUsfyAgvuvjhQduFGcGOVJZBSTi8ORQdSKulAis40yrcrl3jm/1LL/PMKRY/tjicTVG0NXUyEq1kZg3FaFldRDnxcyyIZpmjnCTL0GlZYO4TrIH81ExrkrkauS+T1IrpYRPxu2eW0nx8KDRPgo73/NxZZ/N2kZu9/PqMYP3lO0UYAAAAASUVORK5CYII=" InformativeScreenshot="3a8896c2daa4f959766a18014f24ce57.jpg" Reference="_EpPvGNAv0WInpUzr263iw/UR78TXDHIU6t9uKM36YH6A" Selector="&lt;html app='chrome.exe' title='ACME System 1 - Add Account' /&gt;" Title="ACME System 1 - Add Account" Url="https://acme-test.uipath.com/bank/account" />
+                      </uix:NApplicationCard.TargetApp>
+                      <sap:WorkflowViewStateService.ViewState>
+                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                        </scg:Dictionary>
+                      </sap:WorkflowViewStateService.ViewState>
+                    </uix:NApplicationCard>
+                    <ui:SetTransactionStatus ContinueOnError="{x:Null}" Reason="{x:Null}" ServiceBaseAddress="{x:Null}" TimeoutMS="{x:Null}" DisplayName="Set Transaction Status" ErrorType="Business" FolderPath="Shared" sap:VirtualizedContainerService.HintSize="416,60.8" sap2010:WorkflowViewState.IdRef="SetTransactionStatus_1" Status="Successful" TransactionItem="[InTransactionItem]">
+                      <ui:SetTransactionStatus.Analytics>
+                        <scg:Dictionary x:TypeArguments="x:String, InArgument" />
+                      </ui:SetTransactionStatus.Analytics>
+                      <ui:SetTransactionStatus.Output>
+                        <scg:Dictionary x:TypeArguments="x:String, InArgument" />
+                      </ui:SetTransactionStatus.Output>
+                      <sap:WorkflowViewStateService.ViewState>
+                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                        </scg:Dictionary>
+                      </sap:WorkflowViewStateService.ViewState>
+                    </ui:SetTransactionStatus>
+                    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="416,137.6" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="[InTransactionItem.SpecificContent(&quot;in_FirstName&quot;).ToString+&quot;  ==&quot;+in_Counter.ToString+&quot; status is successful.&quot;]" />
+                  </Sequence>
+                </TryCatch.Try>
+                <TryCatch.Catches>
+                  <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch`1_1">
+                    <ActivityAction x:TypeArguments="s:Exception">
+                      <ActivityAction.Argument>
+                        <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+                      </ActivityAction.Argument>
+                      <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="449.6,289.6" sap2010:WorkflowViewState.IdRef="Sequence_4">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                            <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <ui:SetTransactionStatus ServiceBaseAddress="{x:Null}" TimeoutMS="{x:Null}" ContinueOnError="True" DisplayName="Set Transaction Status" ErrorType="Application" FolderPath="Shared" sap:VirtualizedContainerService.HintSize="416,225.6" sap2010:WorkflowViewState.IdRef="SetTransactionStatus_2" Reason="[exception.Message+&quot;----&quot;+exception.Source]" Status="Failed" TransactionItem="[InTransactionItem]">
+                          <ui:SetTransactionStatus.Analytics>
+                            <scg:Dictionary x:TypeArguments="x:String, InArgument" />
+                          </ui:SetTransactionStatus.Analytics>
+                          <ui:SetTransactionStatus.Output>
+                            <scg:Dictionary x:TypeArguments="x:String, InArgument" />
+                          </ui:SetTransactionStatus.Output>
+                        </ui:SetTransactionStatus>
+                      </Sequence>
+                    </ActivityAction>
+                  </Catch>
+                </TryCatch.Catches>
+                <TryCatch.Finally>
+                  <Sequence DisplayName="Finally" sap:VirtualizedContainerService.HintSize="449.6,94.4" sap2010:WorkflowViewState.IdRef="Sequence_5">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                  </Sequence>
+                </TryCatch.Finally>
+              </TryCatch>
+            </Sequence>
+          </If.Then>
+          <If.Else>
+            <Sequence DisplayName="No More Transaction Left to process" sap:VirtualizedContainerService.HintSize="449.6,116" sap2010:WorkflowViewState.IdRef="Sequence_6">
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+              <TryCatch DisplayName="Try Catch of else part null inTrasition item" sap:VirtualizedContainerService.HintSize="416,52" sap2010:WorkflowViewState.IdRef="TryCatch_3">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <TryCatch.Try>
+                  <TerminateWorkflow DisplayName="Terminate Workflow" sap:VirtualizedContainerService.HintSize="449.6,90.4" sap2010:WorkflowViewState.IdRef="TerminateWorkflow_2" Reason="No more transaction left.-Terminate workflow" />
+                </TryCatch.Try>
+                <TryCatch.Catches>
+                  <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch`1_3">
+                    <ActivityAction x:TypeArguments="s:Exception">
+                      <ActivityAction.Argument>
+                        <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+                      </ActivityAction.Argument>
+                      <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="449.6,24.8" sap2010:WorkflowViewState.IdRef="Sequence_12">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                            <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="416,60.8" sap2010:WorkflowViewState.IdRef="LogMessage_14" Level="Info" Message="[&quot;Terminate catch log msg:- No More Transaction.&quot;+exception.Source]">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                        </ui:LogMessage>
+                        <Throw DisplayName="Else Throw Terminate" Exception="[exception]" sap:VirtualizedContainerService.HintSize="416,52" sap2010:WorkflowViewState.IdRef="Throw_2">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                        </Throw>
+                      </Sequence>
+                    </ActivityAction>
+                  </Catch>
+                </TryCatch.Catches>
+                <TryCatch.Finally>
+                  <Sequence DisplayName="Finally" sap:VirtualizedContainerService.HintSize="449.6,24.8" sap2010:WorkflowViewState.IdRef="Sequence_11">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="416,137.6" sap2010:WorkflowViewState.IdRef="LogMessage_13" Level="Info" Message="[&quot;All transaction handled properly.&quot;]" />
+                  </Sequence>
+                </TryCatch.Finally>
+              </TryCatch>
+            </Sequence>
+          </If.Else>
+        </If>
+      </TryCatch.Try>
+      <TryCatch.Catches>
+        <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch`1_4">
+          <ActivityAction x:TypeArguments="s:Exception">
+            <ActivityAction.Argument>
+              <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+            </ActivityAction.Argument>
+            <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="451.2,24.8" sap2010:WorkflowViewState.IdRef="Sequence_14">
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+              <Throw DisplayName="Body If Throw" Exception="[exception]" sap:VirtualizedContainerService.HintSize="416,52" sap2010:WorkflowViewState.IdRef="Throw_3">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+              </Throw>
+            </Sequence>
+          </ActivityAction>
+        </Catch>
+      </TryCatch.Catches>
+      <TryCatch.Finally>
+        <Sequence DisplayName="Finally" sap:VirtualizedContainerService.HintSize="451.2,94.4" sap2010:WorkflowViewState.IdRef="Sequence_13">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+        </Sequence>
+      </TryCatch.Finally>
+    </TryCatch>
+  </Sequence>
+</Activity>

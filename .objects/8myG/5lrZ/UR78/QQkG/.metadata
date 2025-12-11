@@ -1,0 +1,16 @@
+﻿{
+  "Id": "QQkGBwQHLUG_ONY9anw6gQ",
+  "Reference": "_EpPvGNAv0WInpUzr263iw/QQkGBwQHLUG_ONY9anw6gQ",
+  "ParentRef": "_EpPvGNAv0WInpUzr263iw/UR78TXDHIU6t9uKM36YH6A",
+  "Name": "CityStateZip",
+  "Type": "Element",
+  "TaxonomyType": "Element",
+  "Created": "2025-12-09T10:50:55.9316839Z",
+  "CreatedBy": [
+    "UiPath.Platform, Version=22.10.2.0, Culture=neutral, PublicKeyToken=null"
+  ],
+  "Updated": "2025-12-09T10:51:44.8696735Z",
+  "UpdatedBy": [
+    "UiPath.Platform, Version=22.10.2.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

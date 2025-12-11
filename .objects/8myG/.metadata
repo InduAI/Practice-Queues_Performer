@@ -1,0 +1,11 @@
+﻿{
+  "Id": "8myGyyKqU0airID84SRByw",
+  "Reference": "_EpPvGNAv0WInpUzr263iw/8myGyyKqU0airID84SRByw",
+  "Name": "AcmeBank",
+  "Type": "App",
+  "Created": "2025-12-09T10:45:03.8849151Z",
+  "CreatedBy": [
+    "UiPath.Platform, Version=22.10.2.0, Culture=neutral, PublicKeyToken=null"
+  ],
+  "Updated": "2025-12-09T10:45:03.8849151Z"
+}

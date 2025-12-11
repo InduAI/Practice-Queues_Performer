@@ -1,0 +1,6 @@
+{
+  "Name": "Practice Queues_Performer",
+  "ProjectType": "Process",
+  "Description": "A Performer (Consumer) process that gets each queue item and enters the data in ACME Bank web page.",
+  "MainFile": "Main.xaml"
+}
